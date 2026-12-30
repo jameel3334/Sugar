@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The trip id in the link is the key: 20+ random characters. Whoever has the link can
+    // read and edit that trip. Nobody can list trips, so ids can't be discovered.
+    match /trips/{trip} {
+      allow get: if true;
+      allow create, update: if trip.size() >= 20
+        && request.resource.data.keys().hasOnly(['name', 'rates', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.rates is map;
+
+      match /people/{id} {
+        allow read, delete: if trip.size() >= 20;
+        allow create, update: if trip.size() >= 20
+          && request.resource.data.keys().hasOnly(['name', 'cur', 'at'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.cur in ['LKR', 'USD', 'CAD', 'GBP', 'KWD'];
+      }
+      match /items/{id} {
+        allow read, delete: if trip.size() >= 20;
+        allow create, update: if trip.size() >= 20
+          && request.resource.data.keys().hasOnly(['kind', 'what', 'amount', 'cur', 'payer', 'among', 'split', 'date', 'at'])
+          && request.resource.data.what is string && request.resource.data.what.size() <= 80
+          && request.resource.data.amount is number && request.resource.data.amount > 0
+          && request.resource.data.cur in ['LKR', 'USD', 'CAD', 'GBP', 'KWD']
+          && request.resource.data.payer is string;
+      }
+    }
+  }
+}

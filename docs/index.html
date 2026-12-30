@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trip Split</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Split trip expenses with friends">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b4f6c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trip Split">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div id="top"><h1>Trip Split</h1></div>
+  <svg id="art" viewBox="0 0 400 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 58Q60 14 128 46T262 34T400 44V96H0Z" fill="#1c7f86"/>
+    <path d="M0 74Q90 38 180 66T400 58V96H0Z" fill="#14676f"/>
+    <g id="train"><rect x="92" y="33" width="50" height="14" rx="3" fill="#2f6fd6"/><rect x="145" y="33" width="50" height="14" rx="2" fill="#2f6fd6"/><rect x="198" y="33" width="50" height="14" rx="2" fill="#2f6fd6"/><path d="M251 47V36q0-3 3-3h30q9 0 12 14Z" fill="#c8323c"/>
+      <path d="M98 38h38M151 38h38M204 38h38M257 38h28" stroke="#fff3cf" stroke-width="5" stroke-dasharray="6 3"/></g>
+    <path id="bridge" fill="#c79a6b" fill-rule="evenodd"/>
+    <path d="M0 47.5H400" stroke="#8f6841" stroke-width="3"/>
+  </svg>
+</header>
+<p id="note" role="status" hidden></p>
+<main id="main"><p class="empty">Opening…</p></main>
+<nav id="nav" hidden>
+  <button data-tab="items">Expenses</button><button data-tab="settle">Settle up</button><button data-tab="group">Group</button>
+</nav>
+<button id="add" hidden>Add expense</button>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{ let d = 'M0 48H400V96H0Z'; for (let i = 0; i < 9; i++) { const x = 6 + i * 44; d += `M${x} 96V74a18 18 0 0 1 36 0V96Z`; } document.getElementById('bridge').setAttribute('d', d); }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
